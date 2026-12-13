@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FLOW / Athlete Operating System — Runway Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#03040B;
@@ -16,11 +19,14 @@
   --orange:#FF7A24;
   --violet:#A45CFF;
   --line:rgba(150,175,255,.24);
+  --font-cn:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --font-anton:"Anton","Impact",sans-serif;
+  --font-condensed:"Barlow Condensed","Arial Narrow",sans-serif;
   --mx:0px; --my:0px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--ink)}
-body{background:var(--ink);color:var(--paper);font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--ink);color:var(--paper);font-family:var(--font-cn);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 ::selection{background:var(--blue-hot);color:#fff}
@@ -35,7 +41,7 @@ button{cursor:pointer}
 
 /* ---------- Chrome ---------- */
 .topbar{position:fixed;top:0;left:0;right:0;height:64px;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,56px);background:linear-gradient(to bottom,rgba(3,4,11,.9),rgba(3,4,11,.1));border-bottom:1px solid rgba(140,165,255,.18);backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:14px;letter-spacing:.2em;color:#fff}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-condensed);font-weight:900;font-size:18px;font-style:italic;letter-spacing:.08em;color:#fff}
 .brand-mark{width:20px;height:20px;background:#2B4BFF;transform:skew(-14deg);box-shadow:0 0 22px #2B4BFF}
 .brand small{font-size:10px;color:#8FA2E8;letter-spacing:.22em;margin-left:4px}
 .top-right{display:flex;align-items:center;gap:18px}
@@ -55,19 +61,21 @@ button{cursor:pointer}
 .screen{position:relative;min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:96px clamp(24px,6vw,90px) 64px;isolation:isolate}
 .scene{position:relative;z-index:3;width:100%;max-width:1180px;margin:auto;transform-style:preserve-3d}
 .layer{transform:translate3d(calc(var(--mx)*var(--depth,1)),calc(var(--my)*var(--depth,1) + var(--rise,0px)*var(--rdepth,0)),0);will-change:transform}
-.scene-head{text-align:center;margin-bottom:clamp(18px,3vh,34px)}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.32em;color:#BBC8FF;border:1px solid var(--line);border-radius:999px;padding:7px 16px;background:rgba(5,10,45,.55);backdrop-filter:blur(8px)}
-.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent,#7C9BFF);box-shadow:0 0 12px var(--accent,#7C9BFF)}
-.scene-title{font-size:clamp(50px,10vw,138px);line-height:.86;font-weight:900;letter-spacing:-.06em;text-transform:uppercase;color:#fff;text-shadow:0 8px 50px rgba(20,45,220,.75);margin-top:20px;transform:perspective(900px) rotateX(10deg);transform-origin:50% 20%}
-.scene-cn{font-size:clamp(13px,1.8vw,19px);letter-spacing:.3em;color:#C6D1FF;margin-top:16px}
+.scene-head{text-align:left;margin-bottom:clamp(18px,3vh,34px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-condensed);font-size:clamp(28px,5vw,66px);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.025em;color:#F4F5FF;border:0;border-left:5px solid var(--accent,#7C9BFF);border-radius:0;padding:0 0 0 14px;background:transparent;backdrop-filter:none}
+.kicker i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--accent,#7C9BFF);box-shadow:none}
+.scene-title{font-family:var(--font-condensed);font-size:clamp(64px,11vw,142px);font-style:italic;line-height:.82;font-weight:900;letter-spacing:-.035em;text-transform:uppercase;color:#fff;text-shadow:none;margin-top:18px;transform:none;transform-origin:initial;max-width:1050px}
+.scene-title.hero-title{font-family:var(--font-anton);font-size:clamp(84px,16vw,220px);font-style:normal;font-weight:400;line-height:.78;letter-spacing:-.025em}
+.scene-cn{font-size:clamp(14px,1.5vw,19px);font-weight:700;letter-spacing:.12em;color:#C6D1FF;margin-top:20px}
+.scene-cn.hero-subtitle{font-family:"MiSans","MiSans Medium","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:clamp(15px,1.7vw,21px);font-weight:500;letter-spacing:.22em;line-height:1.7;color:#D6DDF2;margin-top:24px}
 .scene-title .accent{color:var(--accent,#fff)}
 
 /* Floating UI cards, like the reference */
 .floats{position:relative;min-height:clamp(240px,38vh,380px)}
-.float-card{position:absolute;border:1px solid rgba(150,180,255,.45);border-radius:14px;background:linear-gradient(145deg,rgba(20,38,150,.86),rgba(6,10,50,.9));box-shadow:0 26px 70px rgba(0,0,0,.55),0 0 40px rgba(45,80,255,.22);backdrop-filter:blur(14px);padding:18px 20px;color:#fff}
-.float-card h5{font-size:10px;letter-spacing:.24em;color:#9FB2FF;margin-bottom:12px;text-transform:uppercase}
-.float-card p{font-size:13px;line-height:1.8;color:#E6EBFF}
-.float-card .metric{font-size:30px;font-weight:900;letter-spacing:-.03em;color:var(--accent,#fff)}
+.float-card{position:absolute;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;padding:12px 0;color:#fff}
+.float-card h5{font-family:var(--font-condensed);font-size:13px;font-style:italic;font-weight:900;letter-spacing:.08em;color:#9FB2FF;margin-bottom:6px;text-transform:uppercase}
+.float-card p{font-size:13px;font-weight:500;line-height:1.65;color:#E6EBFF}
+.float-card .metric{font-family:var(--font-condensed);font-size:clamp(42px,5vw,64px);font-style:italic;font-weight:900;line-height:.9;letter-spacing:-.02em;color:var(--accent,#fff)}
 .f1{left:2%;top:8%;width:230px;transform:perspective(1000px) rotateY(9deg) rotateX(3deg)}
 .f2{right:4%;top:0;width:255px;transform:perspective(1000px) rotateY(-10deg) rotateX(4deg)}
 .f3{left:27%;bottom:2%;width:280px;transform:perspective(1000px) rotateX(8deg)}
@@ -97,8 +105,9 @@ button{cursor:pointer}
 
 /* Panels on workflow pages */
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
-.page-title{font-size:clamp(28px,4.6vw,58px);font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#fff}
-.page-title small{display:block;font-size:10px;letter-spacing:.3em;color:#9FB2FF;font-weight:600;margin-bottom:10px}
+.page-title{font-family:var(--font-condensed);font-size:clamp(38px,6vw,78px);font-style:italic;font-weight:900;letter-spacing:-.025em;line-height:.94;color:#fff;text-transform:uppercase}
+.page-title small{display:block;font-family:var(--font-condensed);font-size:clamp(20px,3.1vw,42px);font-style:italic;letter-spacing:.01em;color:#9FB2FF;font-weight:900;margin-bottom:10px}
+.page-title small::first-letter{font-size:1.5em;color:#B9FF00}
 .panel{border:1px solid rgba(150,180,255,.35);border-radius:16px;background:linear-gradient(150deg,rgba(14,25,105,.8),rgba(4,8,40,.86));backdrop-filter:blur(16px);padding:clamp(18px,2.6vw,30px);position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
 .panel::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent,#2547FF)}
 .deck{transform:perspective(1600px) rotateX(4deg);transform-origin:50% 100%}
@@ -187,6 +196,69 @@ select option{background:#050A28}
 .job .del:hover{color:var(--magenta)}
 .empty{color:#8FA2E8;font-size:11px;letter-spacing:.1em;padding:10px 0}
 
+/* Athletic editorial type system */
+.scene-title .accent{color:#B9FF00}
+.scene-title:has(.accent){max-width:1100px}
+.scene-foot{border-top:1px solid rgba(185,255,0,.42);padding-top:16px}
+.tagline{font-weight:500}
+.status-line{font-family:var(--font-condensed);font-size:clamp(25px,4vw,48px);font-style:italic;font-weight:900;text-transform:uppercase}
+.task-name{font-family:var(--font-condensed);font-size:22px;font-style:italic;font-weight:900;text-transform:uppercase}
+.task-time,.small-cap{font-family:var(--font-condensed);font-weight:700;letter-spacing:.12em}
+.float-card::after{content:"";display:block;width:42px;height:2px;margin-top:12px;background:var(--accent,#B9FF00)}
+.panel,.coach-card,.wait-card,.scheduler,.stat,.report-note,.todo-item,.camera{border-radius:2px;box-shadow:none;backdrop-filter:none}
+.btn{border-radius:2px;font-family:var(--font-condensed);font-size:17px;font-style:italic;font-weight:900;letter-spacing:.04em;text-transform:uppercase;box-shadow:none}
+.btn.green,.btn.blue{box-shadow:0 5px 18px rgba(0,0,0,.16)}
+.runway{filter:drop-shadow(0 0 34px rgba(30,70,255,.28))}
+.brand-mark{box-shadow:0 0 10px rgba(43,75,255,.45)}
+.dot.on{box-shadow:0 0 8px rgba(59,91,255,.55)}
+
+/* Light theme: keep the electric-blue runway while making the workflow surfaces bright. */
+html[data-theme="light"]{--ink:#EAF0FF;--paper:#101B3A;--muted:#536487;--line:rgba(48,74,132,.22);color-scheme:light}
+html[data-theme="light"] body{background:#EAF0FF;color:#101B3A}
+html[data-theme="light"] .world{background:radial-gradient(ellipse at 50% 0%,#E8F0FF 0%,#DCE7FF 48%,#F5F7FC 100%)}
+html[data-theme="light"] .stars{opacity:.16}
+html[data-theme="light"] .wire{opacity:.26}
+html[data-theme="light"] .vignette{background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(218,228,248,.5) 100%)}
+html[data-theme="light"] .topbar{background:linear-gradient(to bottom,rgba(247,249,255,.96),rgba(247,249,255,.72));border-bottom-color:rgba(48,74,132,.2)}
+html[data-theme="light"] .brand,html[data-theme="light"] .step-label b,html[data-theme="light"] .nav-date b,html[data-theme="light"] .scene-title{color:#111D42}
+html[data-theme="light"] .brand small,html[data-theme="light"] .step-label,html[data-theme="light"] .nav-date,html[data-theme="light"] .small-cap{color:#536991}
+html[data-theme="light"] .ghost-btn{background:rgba(43,75,255,.08);color:#18347D;border-color:rgba(43,75,255,.35)}
+html[data-theme="light"] .dot{border-color:rgba(40,65,120,.55)}
+html[data-theme="light"] .dot::after{color:#405783}
+html[data-theme="light"] .kicker{color:#142247;background:transparent;border-color:transparent;text-shadow:0 1px 2px rgba(255,255,255,.55)}
+html[data-theme="light"] .scene-cn{color:#344A78}
+html[data-theme="light"] .float-card,html[data-theme="light"] .panel,html[data-theme="light"] .coach-card,html[data-theme="light"] .wait-card,html[data-theme="light"] .scheduler,html[data-theme="light"] .stat{color:#111;background:transparent;border-color:transparent;box-shadow:none}
+html[data-theme="light"] .float-card h5,html[data-theme="light"] .coach-card h4,html[data-theme="light"] .stat .k{color:#202020}
+html[data-theme="light"] .panel .small-cap,html[data-theme="light"] .scheduler .small-cap,html[data-theme="light"] .stat .u{color:#242424}
+html[data-theme="light"] .float-card p,html[data-theme="light"] .coach-card p,html[data-theme="light"] .coach-card li,html[data-theme="light"] .report-note,html[data-theme="light"] .tagline,html[data-theme="light"] .wait-card p{color:#181818}
+html[data-theme="light"] .status-line,html[data-theme="light"] .page-title,html[data-theme="light"] .wait-card h2,html[data-theme="light"] .task-name{color:#111}
+html[data-theme="light"] .scene-title .accent{color:#111}
+html[data-theme="light"] .blank-frame{background:rgba(255,255,255,.42);border-color:rgba(48,74,132,.3)}
+html[data-theme="light"] .blank-frame .center-note,html[data-theme="light"] .blank-frame .corner{color:rgba(41,63,108,.5)}
+html[data-theme="light"] .role-switch,html[data-theme="light"] .athlete-tabs button,html[data-theme="light"] .todo-item{background:rgba(255,255,255,.18);border-color:rgba(20,20,20,.28)}
+html[data-theme="light"] .role-switch button,html[data-theme="light"] .athlete-tabs button{color:#161616}
+html[data-theme="light"] .role-switch button.on{background:#2547FF;color:#fff}
+html[data-theme="light"] .athlete-tabs button.on{color:#fff;background:#202020}
+html[data-theme="light"] .todo-item:hover{border-color:#5578E8}
+html[data-theme="light"] .task-time,html[data-theme="light"] .optional,html[data-theme="light"] .job,html[data-theme="light"] .empty{color:#202020}
+html[data-theme="light"] .report-note{background:transparent;border-color:transparent}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:rgba(255,255,255,.9);border-color:rgba(48,74,132,.28);color:#142247}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#8090AE}
+html[data-theme="light"] select option{background:#fff;color:#142247}
+html[data-theme="light"] .progress-track{background:rgba(48,74,132,.14)}
+html[data-theme="light"] .modal{background:linear-gradient(160deg,#fff,#E8EEFF);color:#142247}
+html[data-theme="light"] .modal h3{color:#142247}
+html[data-theme="light"] .modal p{color:#536991}
+html[data-theme="light"] .job .badge{color:#2948AF;border-color:#5578E8}
+html[data-theme="light"] .job .del{color:#536991}
+html[data-theme="light"] #ramp stop:nth-child(1){stop-color:#B83E36}
+html[data-theme="light"] #ramp stop:nth-child(2){stop-color:#A92F2B}
+html[data-theme="light"] #ramp stop:nth-child(3){stop-color:#791F1D}
+html[data-theme="light"] #curl stop:nth-child(1){stop-color:#3E1112}
+html[data-theme="light"] #curl stop:nth-child(2){stop-color:#83201E}
+html[data-theme="light"] #curl stop:nth-child(3){stop-color:#C84840}
+html[data-theme="light"] #curl stop:nth-child(4){stop-color:#791B1A}
+
 /* Modal & toast */
 .overlay{position:fixed;inset:0;z-index:100;background:rgba(2,3,10,.76);backdrop-filter:blur(10px);display:none;place-items:center;padding:24px}
 .overlay.show{display:grid;animation:fade .2s}
@@ -262,6 +334,7 @@ select option{background:#050A28}
   <div class="top-right">
     <span class="nav-date" id="navDate"></span>
     <span class="step-label">WORKFLOW <b id="stepLabel">00 / 05</b></span>
+    <button class="ghost-btn" id="themeToggle" type="button" aria-label="切换浅色主题" onclick="toggleTheme()">☀ 浅色</button>
     <button class="ghost-btn" onclick="openScheduler()">定时报告</button>
   </div>
 </header>
@@ -282,8 +355,8 @@ select option{background:#050A28}
   <div class="scene">
     <div class="scene-head layer" style="--depth:1.1;--rdepth:.45">
       <span class="kicker"><i></i>01 / FOUNDATION</span>
-      <h1 class="scene-title"><span class="accent">DAILY CHECK</span></h1>
-      <p class="scene-cn">当日检测</p>
+      <h1 class="scene-title hero-title">GAME ON.</h1>
+      <p class="scene-cn hero-subtitle">确认今日工作流</p>
     </div>
     <div class="floats">
       <div class="float-card f1 layer" style="--depth:2;--rdepth:.6;--accent:#00DA00"><h5>Recovery</h5><div class="metric">68 ms</div><p>HRV · 晨间静息数据</p></div>
@@ -484,6 +557,23 @@ select option{background:#050A28}
 <div class="toast" id="toast"></div>
 
 <script>
+const themePreference=localStorage.getItem('flow_theme')||'dark';
+document.documentElement.dataset.theme=themePreference;
+function syncThemeButton(){
+  const light=document.documentElement.dataset.theme==='light';
+  const button=document.getElementById('themeToggle');
+  if(!button)return;
+  button.textContent=light?'☾ 深色':'☀ 浅色';
+  button.setAttribute('aria-label',light?'切换深色主题':'切换浅色主题');
+  button.title=light?'切换到深色主题':'切换到浅色主题';
+}
+function toggleTheme(){
+  const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+  document.documentElement.dataset.theme=next;
+  localStorage.setItem('flow_theme',next);
+  syncThemeButton();
+}
+syncThemeButton();
 // 导航栏日期（跟随当天）
 (function(){
   const d=new Date();

@@ -311,6 +311,10 @@ html[data-theme="light"] #curl stop:nth-child(4){stop-color:#791B1A}
         <linearGradient id="lipHl" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="rgba(150,185,255,.85)"/><stop offset="100%" stop-color="rgba(150,185,255,0)"/>
         </linearGradient>
+        <pattern id="finishChecks" width="24" height="20" patternUnits="userSpaceOnUse">
+          <rect width="24" height="20" fill="#F7F7F2"/>
+          <path d="M0 0h12v10H0z M12 10h12v10H12z" fill="#17191D"/>
+        </pattern>
       </defs>
       <!-- 卷入纵深后露出的背面（卷曲唇的里侧，偏暗） -->
       <path d="M300 232 Q500 300 700 232 L700 196 Q500 250 300 196 Z" fill="#050C3A" opacity=".9"/>
@@ -324,6 +328,14 @@ html[data-theme="light"] #curl stop:nth-child(4){stop-color:#791B1A}
       <path d="M300 232 C300 150 372 96 500 92 C628 96 700 150 700 232 C680 176 604 138 500 136 C396 138 320 176 300 232 Z" fill="url(#curl)"/>
       <path d="M300 232 C300 150 372 96 500 92 C628 96 700 150 700 232" fill="none" stroke="url(#lipHl)" stroke-width="2.5"/>
       <path d="M300 232 C320 176 396 138 500 136 C604 138 680 176 700 232" fill="none" stroke="rgba(120,155,255,.35)" stroke-width="1.4"/>
+      <!-- Checkered finish gantry across the runway horizon -->
+      <g id="finishGantry" stroke-linejoin="round">
+        <path d="M326 163 L674 163 L674 194 L326 194 Z" fill="url(#finishChecks)" stroke="#11151F" stroke-width="3"/>
+        <path d="M326 163 L326 229 M674 163 L674 229" fill="none" stroke="#D5DBE8" stroke-width="4"/>
+        <path d="M326 163 L674 163 M326 194 L674 194" fill="none" stroke="#11151F" stroke-width="4"/>
+        <path d="M326 207 L350 194 M326 223 L360 194 M674 207 L650 194 M674 223 L640 194" fill="none" stroke="#AEB8CC" stroke-width="2" opacity=".9"/>
+        <path d="M320 229 H332 M668 229 H680" fill="none" stroke="#151923" stroke-width="4"/>
+      </g>
     </svg>
   </div>
   <div class="vignette"></div>
